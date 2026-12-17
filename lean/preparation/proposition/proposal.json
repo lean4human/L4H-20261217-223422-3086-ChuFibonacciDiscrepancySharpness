@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Fibonacci set includes zero and counts the repeated value $1$ once.",
+      "id": "fibonacci-values",
+      "lean_fragment": "/-- The Fibonacci values as a set of integers, including zero. -/\ndef ChuFibonacci (z : ℤ) : Prop :=\n  z = 0 ∨ ∃ n : ℕ, 2 ≤ n ∧ z = (Nat.fib n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A+A=\\{a+b:a,b\\in A\\}$ and $A-A=\\{a-b:a,b\\in A\\}$ count distinct values.",
+      "id": "sum-and-difference-sets",
+      "lean_fragment": "def ChuSumset (A : Finset ℤ) : Finset ℤ :=\n  (A.product A).image fun p => p.1 + p.2\n\ndef ChuDifferenceSet (A : Finset ℤ) : Finset ℤ :=\n  (A.product A).image fun p => p.1 - p.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the infimum ranges over all sequences of nonempty finite sets $A_n\\subseteq\\mathbb Z$ with $|A_n+A_n|>|A_n-A_n|$ for every $n$ and $|A_n|\\to\\infty$.",
+      "id": "all-growing-sum-dominant-sequences",
+      "lean_fragment": "def ChuAdmissible (A : ℕ → Finset ℤ) : Prop :=\n  (∀ n, (A n).Nonempty ∧ (ChuDifferenceSet (A n)).card < (ChuSumset (A n)).card) ∧\n    Filter.Tendsto (fun n => (A n).card) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\beta(F)=\\inf_{(A_n)}\\liminf_{n\\to\\infty}\\frac{|A_n\\setminus F|}{|A_n|},\n$$",
+      "id": "outside-fraction-and-infimum-of-liminfs",
+      "lean_fragment": "noncomputable def ChuOutsideFraction (A : Finset ℤ) : ℝ := by\n  classical\n  exact ((A.filter fun z => ¬ ChuFibonacci z).card : ℝ) / (A.card : ℝ)\n\nnoncomputable def ChuBeta : ℝ :=\n  ⨅ A : {A : ℕ → Finset ℤ // ChuAdmissible A},\n    Filter.liminf (fun n => ChuOutsideFraction (A.val n)) Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\alpha_0$ be the unique root in $(0,1)$ of $\\alpha_0^2(2-\\alpha_0)=\\tfrac12$.",
+      "id": "unique-root-in-the-open-unit-interval",
+      "lean_fragment": "  ∀ α : ℝ, α ∈ Set.Ioo 0 1 → α ^ 2 * (2 - α) = 1 / 2 → ChuBeta = 1 - α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\beta(F)=1-\\alpha_0$ hold?",
+      "id": "question-3-3-equality",
+      "lean_fragment": "/-- The equality clause of Chu's Question 3.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α : ℝ, α ∈ Set.Ioo 0 1 → α ^ 2 * (2 - α) = 1 / 2 → ChuBeta = 1 - α",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5403a33f53f644859e28888b255c2b72d29af07c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses Chu’s proposed equality. The prior proof shows that in every growing sequence of sum-dominant sets, the share outside the Fibonacci numbers eventually stays above any number smaller than the square root of two minus one. That threshold is higher than Chu’s proposed value. Finding the exact smallest asymptotic share and determining the maxima asked for in Question 3.4 are separate questions.",
+      "credit": "Hùng Việt Chu proved the original lower bound and asked whether it was sharp in Question 3.3. The cited Trureturing proof gives a strictly stronger lower bound for the same problem.",
+      "motivation": "An integer set can have more distinct sums than differences. Chu asked how many of its elements must lie outside the Fibonacci numbers as the set grows, and whether his lower bound is the best possible.",
+      "statement": "Let $F=\\{0,1,2,3,5,8,\\ldots\\}$ be the set of Fibonacci numbers. Define\n$$\n\\beta(F)=\\inf_{(A_n)}\\liminf_{n\\to\\infty}\\frac{|A_n\\setminus F|}{|A_n|},\n$$\nwhere the infimum ranges over all sequences of nonempty finite sets $A_n\\subseteq\\mathbb Z$ with $|A_n+A_n|>|A_n-A_n|$ for every $n$ and $|A_n|\\to\\infty$. Let $\\alpha_0$ be the unique root in $(0,1)$ of $\\alpha_0^2(2-\\alpha_0)=\\tfrac12$.\n\nDoes $\\beta(F)=1-\\alpha_0$ hold?",
+      "title": "Is Chu’s Fibonacci discrepancy bound sharp?"
+    },
+    "zh": {
+      "contribution": "Lean 命题表达了 Chu 提出的等式。已有证明表明，在任意一列基数趋于无穷的和占优集合中，只要取一个小于二的平方根减一的数，非斐波那契元素的比例从某一项起就会一直超过这个数。二的平方根减一严格高于 Chu 提出的数值。最小渐近比例的精确值以及问题 3.4 所问的最大个数仍是独立的问题。",
+      "credit": "Hùng Việt Chu 证明了原有下界，并在问题 3.3 中询问该下界是否最优。所引 Trureturing 证明对同一个问题给出了严格更强的下界。",
+      "motivation": "一个整数集的不同和可以多于不同差。Chu 研究这类集合越来越大时，其中的非斐波那契数至少要占多大比例，并问他给出的下界是否已经是最佳下界。",
+      "statement": "设 $F=\\{0,1,2,3,5,8,\\ldots\\}$ 为斐波那契数集。定义\n$$\n\\beta(F)=\\inf_{(A_n)}\\liminf_{n\\to\\infty}\\frac{|A_n\\setminus F|}{|A_n|},\n$$\n其中下确界取遍所有满足以下条件的序列 $(A_n)$。每个 $A_n$ 都是非空有限整数集，且对每个 $n$ 都有 $|A_n+A_n|>|A_n-A_n|$，并满足 $|A_n|\\to\\infty$。设 $\\alpha_0$ 为方程 $\\alpha_0^2(2-\\alpha_0)=\\tfrac12$ 在 $(0,1)$ 内的唯一实根。\n\n是否有 $\\beta(F)=1-\\alpha_0$？",
+      "title": "Chu 的斐波那契偏差下界是否最优？"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-223422-3086-ChuFibonacciDiscrepancySharpness",
+  "review_scope": {
+    "boundary_cases": "Zero is Fibonacci and the two initial occurrences of one represent a single member. Difference counts include both signs when produced. Cardinalities may fluctuate while tending to infinity. The open root interval excludes the endpoints. Each fraction is in the closed unit interval and all denominators in the admitted class are positive.",
+    "correspondence": {
+      "conclusion": "The frozen proposition is the equality of the real infimum and one minus the named root. The prior proof bounds the infimum below by the square root of two minus one, a fixed value strictly above the proposed right-hand side.",
+      "correspondence": "A Finset of integers represents a finite integer set with duplicate values removed. The subtype spans all sequences satisfying the test at every index and the divergence condition. Shifting from positive to zero-based indices preserves the same tails. Existence and uniqueness turn the universal root statement into the named-root equality.",
+      "definitions": "The underlying sets are finite sets of signed integers. Sumsets and difference sets are images of the Cartesian square. The Fibonacci set includes zero and uses index two to represent the value one. The real fraction counts the elements outside this set and divides by the term size. The limit inferior is taken within each sequence, followed by the infimum over the sequence class.",
+      "hypotheses": "Each sequence term is nonempty and has strictly more distinct sums than distinct differences. Cardinality tends to infinity. The real root is in the open unit interval and satisfies the polynomial equation with right-hand side one half.",
+      "reviewer": "site-review-vhaMtZGZEn9RAz1ubZ09VREPHgUwg6WVAtXtyqtLzTA",
+      "scope": "Revision 1 of 3086 covers the equality subquestion on page 23. Scope.md identifies the exact infimum and the attainability of the improved lower bound as unresolved here. Question 3.4 asks for the largest Fibonacci count with three outside elements, its extension to each eligible integer count at least three, and its growth. https://arxiv.org/pdf/2612.25432v1#page=23",
+      "source_statement": "Hùng Việt Chu, When Undergraduates Become Discoverers: Finite Reduction, MSTD Sets, and Fibonacci Numbers, arXiv:2612.25432v1, Section 3.1, Question 3.3, page 23. The equality uses the definitions on pages 2–3, the lower bound in Theorem 1.4 on page 4, and the root construction on page 22. https://arxiv.org/pdf/2612.25432v1#page=23"
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sets, Fibonacci numbers, real order and limit inferiors. The prior result uses ChuFibonacciMoments for the pure differences, the total of the translated differences and the overlap correction. The strict comparison uses the same polynomial and interval as the paper. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/ExtremalDensity/ChuFibonacciMoments.lean https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/ExtremalDensity/ChuFibonacciSharpness.lean#L525-L603",
+    "domains": "All natural-indexed sequences of nonempty finite signed-integer sets with strict sum dominance at every index and sizes tending to infinity. All roots are real, with the equation restricted to the open unit interval.",
+    "nonvacuity": "Base-29 products from Chu’s Example 1.1 have 8 to the n plus one elements, 26 to the n plus one sums and 25 to the n plus one differences. Their sizes diverge. Continuity and strict increase of the polynomial produce exactly one eligible root.",
+    "preparer": "site-publication-5403a33f53f644859e28888b255c2b72d29af07c",
+    "reviewer": "site-review-vhaMtZGZEn9RAz1ubZ09VREPHgUwg6WVAtXtyqtLzTA",
+    "source_sha256": "dc9ba2205ca630abe95842d60954afb2ca21643586a354b97780b6d9a2af4c80",
+    "target_digest": "36e04f060ed47c262fd14c589819677f8fa4eac3becae9f6f481e1bb9c396f34"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hùng Việt Chu"
+    ],
+    "locator": "arXiv:2612.25432v1, Section 3.1, Question 3.3, p. 23, equality clause",
+    "path": "README.md",
+    "prior_credit": "Hùng Việt Chu proved the original asymptotic lower bound and asked whether it is sharp. The cited Trureturing proof establishes a strictly stronger bound on the same family of growing sum-dominant sets and thus refutes the proposed equality.",
+    "revision": "5403a33f53f644859e28888b255c2b72d29af07c",
+    "sha256": "dc9ba2205ca630abe95842d60954afb2ca21643586a354b97780b6d9a2af4c80"
+  },
+  "source_digest": "dc9ba2205ca630abe95842d60954afb2ca21643586a354b97780b6d9a2af4c80",
+  "sources": {
+    "README.md": {
+      "sha256": "dc9ba2205ca630abe95842d60954afb2ca21643586a354b97780b6d9a2af4c80"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Data.Finset.Prod\nimport Mathlib.Data.Nat.Fib.Basic\nimport Mathlib.Order.LiminfLimsup\n\n/-- The Fibonacci values as a set of integers, including zero. -/\ndef ChuFibonacci (z : ℤ) : Prop :=\n  z = 0 ∨ ∃ n : ℕ, 2 ≤ n ∧ z = (Nat.fib n : ℤ)\n\ndef ChuSumset (A : Finset ℤ) : Finset ℤ :=\n  (A.product A).image fun p => p.1 + p.2\n\ndef ChuDifferenceSet (A : Finset ℤ) : Finset ℤ :=\n  (A.product A).image fun p => p.1 - p.2\n\ndef ChuAdmissible (A : ℕ → Finset ℤ) : Prop :=\n  (∀ n, (A n).Nonempty ∧ (ChuDifferenceSet (A n)).card < (ChuSumset (A n)).card) ∧\n    Filter.Tendsto (fun n => (A n).card) Filter.atTop Filter.atTop\n\nnoncomputable def ChuOutsideFraction (A : Finset ℤ) : ℝ := by\n  classical\n  exact ((A.filter fun z => ¬ ChuFibonacci z).card : ℝ) / (A.card : ℝ)\n\nnoncomputable def ChuBeta : ℝ :=\n  ⨅ A : {A : ℕ → Finset ℤ // ChuAdmissible A},\n    Filter.liminf (fun n => ChuOutsideFraction (A.val n)) Filter.atTop\n\n/-- The equality clause of Chu's Question 3.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α : ℝ, α ∈ Set.Ioo 0 1 → α ^ 2 * (2 - α) = 1 / 2 → ChuBeta = 1 - α\n",
+    "state": "preparing",
+    "target_digest": "36e04f060ed47c262fd14c589819677f8fa4eac3becae9f6f481e1bb9c396f34"
+  },
+  "target_id": "proposition"
+}
