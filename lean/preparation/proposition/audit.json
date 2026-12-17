@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is a member. Index two supplies one. Negative integers lie outside the Fibonacci set and may occur in a sequence term.",
+      "clause": "fibonacci-values",
+      "conclusion": "The predicate gives exactly the set used in the question. The filter counts each integer once.",
+      "definitions": "The predicate admits zero explicitly and admits the integer casts of the Fibonacci values starting at index two. The recurrence has value one at both indices one and two.",
+      "dependencies": "Mathlib supplies Nat.fib. The pinned PositiveFib predicate uses the identical index cutoff. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/ExtremalDensity/ChuFibonacciMoments.lean#L30-L35",
+      "hypotheses": "The paper uses the usual Fibonacci recurrence with initial values zero and one.",
+      "nonvacuity": "Zero, one and two belong through the explicit zero branch and indices two and three.",
+      "quantifiers": "Membership is a predicate on every integer. A positive Fibonacci value has a natural index at least two.",
+      "scope_and_credit": "Chu defines the set on page 3. The text reads “Let F0 = 0, F1 = 1, and Fn+2 = Fn+1 + Fn for n ≥ 0. Write F = {0, 1, 2, 3, 5, 8, . . .},\nwith the repeated value 1 included only once.” https://arxiv.org/pdf/2612.25432v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal entries are allowed, so a nonempty set gives zero as a difference and may give doubled elements as sums. Both orders of an unequal pair are considered.",
+      "clause": "sum-and-difference-sets",
+      "conclusion": "The frozen cardinalities count distinct sums and distinct signed differences. The admissibility test compares those counts in the stated direction.",
+      "definitions": "The product lists all pairs. Taking its image under addition or subtraction retains each resulting integer once.",
+      "dependencies": "Mathlib supplies finite products, images and cardinality. The upstream sum and difference sets use the same finite product through its notation.",
+      "hypotheses": "The source starts with a nonempty finite set of integers. The sequence domain enforces that condition at every index.",
+      "nonvacuity": "Chu's eight-element set on page 2 has 26 sums and 25 differences.",
+      "quantifiers": "Both entries of each ordered pair range over the same finite integer set.",
+      "scope_and_credit": "Page 2 defines the sets and calls strict excess of sums sum dominance. The defining display reads “A + A := {a + b : a, b ∈ A},        A − A := {a − b : a, b ∈ A}.” https://arxiv.org/pdf/2612.25432v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict dominance excludes tied counts. Sizes may fluctuate and the sets need not be nested. The growth condition excludes a bounded-size sequence.",
+      "clause": "all-growing-sum-dominant-sequences",
+      "conclusion": "The domain covers all sequences in Question 3.3. Starting Lean's indexing at zero instead of the paper's one changes neither the domain up to reindexing nor the limit inferior.",
+      "definitions": "The cardinalities tend to infinity when, for every natural threshold, all sufficiently late terms meet that threshold.",
+      "dependencies": "Mathlib supplies finite integer sets and convergence along atTop. The pinned admissible_nonempty theorem verifies the witness. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/ExtremalDensity/ChuFibonacciSharpness.lean#L399-L452",
+      "hypotheses": "Each term is finite, nonempty and has strictly more sums than differences. No further restriction is placed on the terms or their arrangement.",
+      "nonvacuity": "Take base-29 digit products with n plus one digits from Chu's eight-element seed. The counts of elements, sums and differences are 8, 26 and 25 respectively, each raised to n plus one.",
+      "quantifiers": "The infimum ranges over every function from the natural numbers to finite sets of integers that satisfies the two admissibility conditions. Nonemptiness and strict sum dominance hold for every index.",
+      "scope_and_credit": "Question 3.3 says “where the infimum is taken over all sequences of MSTD sets with |An | → ∞.” Page 2 gives the strict test in “We call A sum-dominant, or an MSTD (more sums than differences) set, if |A + A| >\n|A − A|.” Theorem 1.4 on page 4 displays indexing from one. https://arxiv.org/pdf/2612.25432v1#page=23",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If zero occurs in a term, it is excluded from the numerator. The proof's auxiliary count relative to the positive Fibonacci values is one higher in that case and equal otherwise. The change in fraction is at most the reciprocal of the term's size.",
+      "clause": "outside-fraction-and-infimum-of-liminfs",
+      "conclusion": "ChuBeta is the quantity defined in Question 3.3. The definition allows oscillation and makes no attainment requirement for the infimum.",
+      "definitions": "The filter keeps elements outside the full Fibonacci set. The two cardinalities are cast to reals before division. The atTop limit inferior is the asymptotic lower limit, and the indexed real infimum is the greatest lower bound of these values.",
+      "dependencies": "Mathlib supplies Filter.liminf and the indexed real infimum. The pinned proof bounds the fractions and checks the correction for zero. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/ExtremalDensity/ChuFibonacciSharpness.lean#L244-L290",
+      "hypotheses": "The sequence conditions give a positive denominator at each index. All the fractions and their limit inferiors lie between zero and one.",
+      "nonvacuity": "The digit-product witness gives at least one admissible sequence. Boundedness and this witness make the conditional real infimum an ordinary infimum of a nonempty bounded set.",
+      "quantifiers": "For each admissible sequence, count its outside elements at each index, take the limit inferior of the fractions, and take the infimum of these real values over all admissible sequences.",
+      "scope_and_credit": "The displayed definition on page 23 reads “                                                |An \\ F|\n                         β(F) := inf lim inf             ,\n                                    (An ) n→∞     |An |” Page 23 also notes that including zero changes the proportion by at most the reciprocal of the size. https://arxiv.org/pdf/2612.25432v1#page=23",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither endpoint satisfies the equation. Roots outside the interval are irrelevant.",
+      "clause": "unique-root-in-the-open-unit-interval",
+      "conclusion": "There is exactly one root in the open interval. The universal assertion over such roots is equivalent to the equality at Chu's named root.",
+      "definitions": "Set.Ioo supplies the two strict endpoint inequalities. The root equation uses real arithmetic and the real constant one half.",
+      "dependencies": "The pinned proof derives strict increase and existence and uniqueness, then selects the root satisfying the equation. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/ExtremalDensity/ChuFibonacciSharpness.lean#L530-L571",
+      "hypotheses": "The polynomial is continuous, takes values zero and one at the endpoints, and is strictly increasing on the closed unit interval.",
+      "nonvacuity": "The intermediate value theorem gives a root between the endpoints. Strict increase gives uniqueness.",
+      "quantifiers": "The frozen statement quantifies over each real root in the open interval from zero to one.",
+      "scope_and_credit": "Chu characterizes the root in Theorem 1.4 on page 4 with “where α0 is the unique root in (0, 1) of α2 (2 − α) = 1/2.” Page 22 proves existence and uniqueness. https://arxiv.org/pdf/2612.25432v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the comparison input and the named root are inside the unit interval. The positive gap is the same for the full infimum, even when the individual fractions do not converge.",
+      "clause": "question-3-3-equality",
+      "conclusion": "For every admissible sequence the limit inferior is at least the square root of two minus one. The infimum inherits that bound. At two minus the square root of two the root polynomial has value six times the square root of two minus eight, strictly below one half since twelve times the square root of two is less than seventeen. Strict increase puts the named root above that input, so the fixed lower bound is strictly above the claimed value.",
+      "definitions": "The claimed value is one minus the root. The fixed stronger lower bound is the square root of two minus one.",
+      "dependencies": "The prior proof combines pure and mixed difference estimates with a bound on the number of sums. It takes the asymptotic lower bound after the finite-size terms and the zero correction vanish. Upstream lines 525–528 prove the fixed lower bound, lines 574–595 prove strictness against the proposed value, and line 603 proves the negation of the claim at line 600. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/ExtremalDensity/ChuFibonacciSharpness.lean#L474-L603",
+      "hypotheses": "The prior proof uses the same integer sets, distinct values, full Fibonacci set, per-index dominance, growth condition and limit inferior.",
+      "nonvacuity": "The proof of a strict inequality uses an inhabited sequence domain and an existing root. Every term of the digit-product sequence satisfies the strict cardinality test.",
+      "quantifiers": "The equality is evaluated at the unique eligible root using the real infimum over the entire sequence class.",
+      "scope_and_credit": "Page 23 asks “Is\nβ(F ) = 1 − α0 ?” Chu posed the equality and proved the original bound in Theorem 1.4. Trureturing supplies the cited formal refutation. The exact infimum is a separate clause of Question 3.3. Scope.md records Question 3.4's three-wildcard case, the maximum at each eligible fixed wildcard count and its growth. https://arxiv.org/pdf/2612.25432v1#page=23",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f64fed4922cf0723077d9bc93a26596c935f87efbf2eb3b2db95723ab12c3b9f",
+  "repository": "lean4human/L4H-20261217-223422-3086-ChuFibonacciDiscrepancySharpness",
+  "reviewer_operation": "site-review-vhaMtZGZEn9RAz1ubZ09VREPHgUwg6WVAtXtyqtLzTA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s definitions and Question 3.3 give the integers, the finite-set operations, the full Fibonacci set, the per-term test, the diverging sizes, the limit inferior and the infimum. Theorem 1.4 and the root proof on page 22 supply the exact threshold. All clauses required by the frozen equality are represented. The opening request in Question 3.3 asks for the exact infimum, independently of the equality subquestion. The fixed-wildcard maxima and growth in Question 3.4 use a separate quantifier over the number of outside elements. The supplied Original.txt matches a fresh layout extraction of the pinned arXiv PDF byte for byte. The frozen README and target match their pinned GitHub files byte for byte. The target is identical to the embedded Lean statement and hashes to the review-context digest. Every proposal excerpt is one contiguous byte span of the frozen README, and each Lean fragment is one contiguous byte span of the frozen target. The paper quotations in the audit are contiguous spans of Original.txt. The English title, statement, source and assumptions match the README, admin content and preview, and the publication request. The Simplified Chinese fields match the publication request and preserve the integer domain, strict test at every index, growth, Fibonacci membership, nested limit inferior and infimum, unique real root and equality. Both versions correctly credit Chu and identify the prior-solution role and its pinned location. The admin adds localized subject labels. The registration value has a redundant 'exactly' in English and extra spaces around the phrase for asymptotic discrepancy in Chinese. These are copy edits. KaTeX 0.19.1 rendered the English statement’s nine inline formulas and one display and its four inline assumption formulas. It rendered the Chinese statement’s ten inline formulas and one display and its six inline assumption formulas. Both full displays contain the ratio inside the limit inferior and the infimum outside it. The duplicate admin and request fields, frozen manuscript and Scope.md were rendered too. Lean 4.35.0 checked the frozen file and the two pinned upstream modules with the pinned Mathlib revision. A local check in the pinned source confirmed that the two real infima are definitionally equal, proved equivalence with the named-root claim, applied the pinned refutation, and checked both inequalities of the fixed bound. The resulting disproof and bound depend on propext, Classical.choice and Quot.sound. The pinned Sharpness and Moments sources match the cited commit. The proof bounds the distinct signed differences by keeping the full sum of translated-difference counts and deducting their pairwise overlaps. For k elements and r elements outside the positive Fibonacci numbers, comparison with the upper bound on sums gives 2 < (1 + r/k)² + 113/k + 4/√k. Passing to the limit inferior uses the vanishing error terms and the at-most-one change in the numerator when zero is counted in the full Fibonacci set. The resulting bound is uniform over the admitted sequences. The exact comparison is β(F) ≥ √2 − 1 > 1 − α₀. Numerically the fixed lower bound is about 0.41421356, above Chu’s 0.403031716. Its strict comparison with the original threshold settles the equality.",
+  "source_digest": "dc9ba2205ca630abe95842d60954afb2ca21643586a354b97780b6d9a2af4c80",
+  "target_id": "proposition"
+}
