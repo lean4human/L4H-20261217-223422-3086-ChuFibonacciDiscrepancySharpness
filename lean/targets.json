@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "36e04f060ed47c262fd14c589819677f8fa4eac3becae9f6f481e1bb9c396f34",
-      "source": {
-        "revision": "5403a33f53f644859e28888b255c2b72d29af07c",
-        "path": "README.md",
-        "sha256": "dc9ba2205ca630abe95842d60954afb2ca21643586a354b97780b6d9a2af4c80",
-        "authors": [
-          "Hùng Việt Chu"
-        ],
-        "locator": "arXiv:2612.25432v1, Section 3.1, Question 3.3, p. 23, equality clause",
-        "prior_credit": "Hùng Việt Chu proved the original asymptotic lower bound and asked whether it is sharp. The cited Trureturing proof establishes a strictly stronger bound on the same family of growing sum-dominant sets and thus refutes the proposed equality."
-      },
       "reading": {
         "en": {
           "statement": "Let $F=\\{0,1,2,3,5,8,\\ldots\\}$ be the set of Fibonacci numbers. Define\n$$\n\\beta(F)=\\inf_{(A_n)}\\liminf_{n\\to\\infty}\\frac{|A_n\\setminus F|}{|A_n|},\n$$\nwhere the infimum ranges over all sequences of nonempty finite sets $A_n\\subseteq\\mathbb Z$ with $|A_n+A_n|>|A_n-A_n|$ for every $n$ and $|A_n|\\to\\infty$. Let $\\alpha_0$ be the unique root in $(0,1)$ of $\\alpha_0^2(2-\\alpha_0)=\\tfrac12$.\n\nDoes $\\beta(F)=1-\\alpha_0$ hold?",
@@ -35,7 +23,43 @@
           "title": "Chu 的斐波那契偏差下界是否最优？",
           "value": "这一等式考察定理 1.4 的下界是否就是所有基数趋于无穷的和占优整数集序列所对应的渐近下确界。确定 渐近差异比例 的精确值是问题 3.3 中另一个尚待解决的子问。问题 3.4 询问非斐波那契元素个数固定时斐波那契元素的最大个数及其增长规律。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero is Fibonacci and the two initial occurrences of one represent a single member. Difference counts include both signs when produced. Cardinalities may fluctuate while tending to infinity. The open root interval excludes the endpoints. Each fraction is in the closed unit interval and all denominators in the admitted class are positive.",
+        "correspondence": {
+          "conclusion": "The frozen proposition is the equality of the real infimum and one minus the named root. The prior proof bounds the infimum below by the square root of two minus one, a fixed value strictly above the proposed right-hand side.",
+          "correspondence": "A Finset of integers represents a finite integer set with duplicate values removed. The subtype spans all sequences satisfying the test at every index and the divergence condition. Shifting from positive to zero-based indices preserves the same tails. Existence and uniqueness turn the universal root statement into the named-root equality.",
+          "definitions": "The underlying sets are finite sets of signed integers. Sumsets and difference sets are images of the Cartesian square. The Fibonacci set includes zero and uses index two to represent the value one. The real fraction counts the elements outside this set and divides by the term size. The limit inferior is taken within each sequence, followed by the infimum over the sequence class.",
+          "hypotheses": "Each sequence term is nonempty and has strictly more distinct sums than distinct differences. Cardinality tends to infinity. The real root is in the open unit interval and satisfies the polynomial equation with right-hand side one half.",
+          "reviewer": "site-review-vhaMtZGZEn9RAz1ubZ09VREPHgUwg6WVAtXtyqtLzTA",
+          "scope": "Revision 1 of 3086 covers the equality subquestion on page 23. Scope.md identifies the exact infimum and the attainability of the improved lower bound as unresolved here. Question 3.4 asks for the largest Fibonacci count with three outside elements, its extension to each eligible integer count at least three, and its growth. https://arxiv.org/pdf/2612.25432v1#page=23",
+          "source_statement": "Hùng Việt Chu, When Undergraduates Become Discoverers: Finite Reduction, MSTD Sets, and Fibonacci Numbers, arXiv:2612.25432v1, Section 3.1, Question 3.3, page 23. The equality uses the definitions on pages 2–3, the lower bound in Theorem 1.4 on page 4, and the root construction on page 22. https://arxiv.org/pdf/2612.25432v1#page=23"
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sets, Fibonacci numbers, real order and limit inferiors. The prior result uses ChuFibonacciMoments for the pure differences, the total of the translated differences and the overlap correction. The strict comparison uses the same polynomial and interval as the paper. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/ExtremalDensity/ChuFibonacciMoments.lean https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/ExtremalDensity/ChuFibonacciSharpness.lean#L525-L603",
+        "domains": "All natural-indexed sequences of nonempty finite signed-integer sets with strict sum dominance at every index and sizes tending to infinity. All roots are real, with the equation restricted to the open unit interval.",
+        "evidence": {
+          "audit_sha256": "7cb7428b34fbedd572a2a29113b8c895469830774ce6513915fd2f098ed45138",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f64fed4922cf0723077d9bc93a26596c935f87efbf2eb3b2db95723ab12c3b9f"
+        },
+        "nonvacuity": "Base-29 products from Chu’s Example 1.1 have 8 to the n plus one elements, 26 to the n plus one sums and 25 to the n plus one differences. Their sizes diverge. Continuity and strict increase of the polynomial produce exactly one eligible root.",
+        "preparer": "site-publication-5403a33f53f644859e28888b255c2b72d29af07c",
+        "reviewer": "site-review-vhaMtZGZEn9RAz1ubZ09VREPHgUwg6WVAtXtyqtLzTA",
+        "source_sha256": "dc9ba2205ca630abe95842d60954afb2ca21643586a354b97780b6d9a2af4c80",
+        "target_digest": "36e04f060ed47c262fd14c589819677f8fa4eac3becae9f6f481e1bb9c396f34"
+      },
+      "source": {
+        "authors": [
+          "Hùng Việt Chu"
+        ],
+        "locator": "arXiv:2612.25432v1, Section 3.1, Question 3.3, p. 23, equality clause",
+        "path": "README.md",
+        "prior_credit": "Hùng Việt Chu proved the original asymptotic lower bound and asked whether it is sharp. The cited Trureturing proof establishes a strictly stronger bound on the same family of growing sum-dominant sets and thus refutes the proposed equality.",
+        "revision": "5403a33f53f644859e28888b255c2b72d29af07c",
+        "sha256": "dc9ba2205ca630abe95842d60954afb2ca21643586a354b97780b6d9a2af4c80"
+      },
+      "state": "ready",
+      "target_digest": "36e04f060ed47c262fd14c589819677f8fa4eac3becae9f6f481e1bb9c396f34"
     }
   }
 }
